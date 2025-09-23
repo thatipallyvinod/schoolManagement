@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Teachers - Admin Panel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #fff;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            font-size: 2rem;
+            animation: fadeInDown 1s ease-in-out;
+        }
+        nav {
+            margin-top: 10px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 14px;
+            border-radius: 4px;
+            transition: background 0.3s, transform 0.2s;
+        }
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        /* Main Content */
+        main {
+            padding: 40px;
+        }
+        .teachers-section {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 1200px;
+            margin: auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease-in-out;
+        }
+        .teachers-section h2 {
+            margin-bottom: 20px;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        th {
+            background: rgba(255,255,255,0.2);
+        }
+        tr:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Teacher Count */
+        .count {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: right;
+            margin-bottom: 15px;
+        }
+
+        /* Actions */
+        .actions button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 5px;
+            font-size: 0.9rem;
+        }
+        .actions .edit {
+            background: #4CAF50;
+            color: white;
+        }
+        .actions .delete {
+            background: #f44336;
+            color: white;
+        }
+        .actions .edit:hover {
+            background: #45a049;
+        }
+        .actions .delete:hover {
+            background: #d32f2f;
+        }
+
+        /* Add Teacher Button */
+        .add-teacher {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+        .add-teacher a {
+            background: #2575fc;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .add-teacher a:hover {
+            background: #1a5fd0;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Admin Panel - Teachers</h1>
+    <nav>
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <a th:href="@{/admin/teachers}">Teachers</a>
+        <a th:href="@{/logout}">Logout</a>
+    </nav>
+</header>
+
+<main>
+    <div class="teachers-section">
+        <h2>Teachers Details</h2>
+
+        <!-- Add Teacher Button -->
+        <div class="add-teacher">
+            <a th:href="@{/admin/teachers/add}">+ Add Teacher</a>
+        </div>
+
+        <!-- Safe Teacher Count -->
+        <p class="count">
+            Total Teachers: <span th:text="${teachers != null ? #lists.size(teachers) : 0}">0</span>
+        </p>
+        
+        <!-- Teachers Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Mobile</th>
+                    <th>Subject</th>
+                    <th>Salary</th>
+                    <th>Joining Date</th>
+                    <th>Days Present (This Month)</th>
+                    <th>Address</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${teachers == null or #lists.isEmpty(teachers)}">
+                    <td colspan="9" style="text-align:center;">No teachers available.</td>
+                </tr>
+                <tr th:each="teacher : ${teachers}">
+                    <td th:text="${teacher.name}">John Doe</td>
+                    <td th:text="${teacher.phone}">040-123456</td>
+                    <td th:text="${teacher.mobile}">9876543210</td>
+                    <td th:text="${teacher.subject}">Mathematics</td>
+                    <td th:text="${teacher.salary}">30000</td>
+                    <td th:text="${teacher.joiningDate}">2025-01-05</td>
+                    <td th:text="${teacher.daysPresent}">20</td>
+                    <td th:text="${teacher.address}">Hyderabad, India</td>
+                    <td class="actions">
+                        <a th:href="@{/admin/teachers/edit/{id}(id=${teacher.id})}">
+                            <button class="edit">Edit</button>
+                        </a>
+                        <a th:href="@{/admin/teachers/delete/{id}(id=${teacher.id})}" 
+                           onclick="return confirm('Are you sure you want to delete this teacher?');">
+                            <button class="delete">Delete</button>
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

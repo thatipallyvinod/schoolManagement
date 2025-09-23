@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Teacher</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 450px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #2575fc;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1a5fd0;
+        }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h2>Add Teacher</h2>
+    <form th:action="@{/admin/teachers/save}" th:object="${teacher}" method="post">
+        <input type="text" th:field="*{name}" placeholder="Full Name" required>
+        <input type="text" th:field="*{phone}" placeholder="Phone Number" required>
+        <input type="text" th:field="*{mobile}" placeholder="Mobile Number" required>
+        <input type="text" th:field="*{subject}" placeholder="Subject" required>
+        <input type="number" th:field="*{salary}" placeholder="Salary" required>
+        <input type="text" th:field="*{address}" placeholder="Address" required>
+        <input type="date" th:field="*{joiningDate}" required>
+
+        <button type="submit">Save Teacher</button>
+    </form>
+</div>
+</body>
+</html>

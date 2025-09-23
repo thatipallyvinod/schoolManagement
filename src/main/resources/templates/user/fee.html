@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Fees</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #fff;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            font-size: 2rem;
+        }
+        nav {
+            margin-top: 10px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 14px;
+            border-radius: 4px;
+            transition: background 0.3s, transform 0.2s;
+        }
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        main {
+            padding: 40px;
+        }
+        .fees-section {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 700px;
+            margin: auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .fees-section h2 {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        th {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .total-due {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Student Fees</h1>
+    <nav>
+        <a th:href="@{/student/dashboard}">Dashboard</a>
+        <a th:href="@{/student/fees}">Fees</a>
+        <a th:href="@{/logout}">Logout</a>
+    </nav>
+</header>
+
+<main>
+    <div class="fees-section" th:if="${student != null}">
+        <h2>Fees Details for <span th:text="${student.name}">Student Name</span></h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Date Paid</th>
+                    <th>Amount Paid</th>
+                    <th>Balance After Payment</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="fee : ${student.fees}">
+                    <td th:text="${fee.datePaid}">01-01-2025</td>
+                    <td th:text="${fee.amountPaid}">5000</td>
+                    <td th:text="${fee.balance}">1000</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="total-due">
+            Total Remaining Balance: <span th:text="${student.totalDue}">1000</span>
+        </p>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <style>
+        /* ===== Reset & Base Styles ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #283E51, #485563);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* ===== Header ===== */
+        header {
+            background: rgba(0,0,0,0.4);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        header h1 {
+            font-size: 2rem;
+            animation: slideIn 1s ease-in-out;
+        }
+        nav {
+            margin-top: 12px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 14px;
+            border-radius: 4px;
+            transition: background 0.3s, transform 0.2s;
+        }
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        /* ===== Main Content ===== */
+        main {
+            padding: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            width: 250px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            animation: fadeIn 1.5s ease-in-out;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.15);
+        }
+        .card h2 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        .card p {
+            font-size: 1rem;
+            opacity: 0.85;
+        }
+
+        /* ===== Animations ===== */
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Admin Dashboard</h1>
+    <nav>
+        <a th:href="@{/admin/manageStudents}">Manage Students</a>
+        <a th:href="@{/admin/manageTeachers}">Manage Teachers</a>
+        <a th:href="@{/viewReports}">View Reports</a>
+        <a th:href="@{/logout}">Logout</a>
+    </nav>
+</header>
+
+<main>
+    <div class="card">
+        <h2>Total Students</h2>
+        <p th:text="${totalStudents}">120</p>
+    </div>
+    <div class="card">
+        <h2>Total Teachers</h2>
+        <p th:text="${totalTeachers}">25</p>
+    </div>
+    <div class="card">
+        <h2>Pending Fees</h2>
+        <p th:text="${pendingFees}">₹50,000</p>
+    </div>
+    <div class="card">
+        <h2>Reports</h2>
+        <p>View detailed analytics</p>
+    </div>
+</main>
+</body>
+</html>

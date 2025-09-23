@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Profile - Admin</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #283E51, #485563);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: rgba(0,0,0,0.4);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 14px;
+            border-radius: 4px;
+            transition: background 0.3s, transform 0.2s;
+        }
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        main {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .section {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .section h2 {
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Student Profile - Admin Panel</h1>
+    <nav>
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <a th:href="@{/manageStudents}">Manage Students</a>
+        <a th:href="@{/logout}">Logout</a>
+    </nav>
+</header>
+
+<main>
+    <!-- Student Info -->
+    <div class="section" th:if="${student != null}">
+        <h2>Student Information</h2>
+        <p><strong>Name:</strong> <span th:text="${student.name}">Name</span></p>
+        <p><strong>Class:</strong> <span th:text="${student.className}">Class</span></p>
+        <p><strong>Standard:</strong> <span th:text="${student.standard}">Standard</span></p>
+        <p><strong>Roll Number:</strong> <span th:text="${student.rollNo}">Roll</span></p>
+    </div>
+
+    <!-- Fees Details -->
+    <div class="section" th:if="${student != null}">
+        <h2>Fees Details</h2>
+        <table>
+            <tr><th>Date Paid</th><th>Amount</th><th>Status</th></tr>
+            <tr th:each="fee : ${student.fees}">
+                <td th:text="${fee.datePaid}">2025-01-01</td>
+                <td th:text="${fee.amount}">1000</td>
+                <td th:text="${fee.status}">Paid</td>
+            </tr>
+        </table>
+        <p><strong>Total Due:</strong> <span th:text="${student.totalDue}">0</span></p>
+    </div>
+
+    <!-- Result -->
+    <div class="section" th:if="${student != null}">
+        <h2>Result</h2>
+        <table>
+            <tr><th>Subject</th><th>Marks</th><th>Grade</th></tr>
+            <tr th:each="res : ${student.results}">
+                <td th:text="${res.subject}">Math</td>
+                <td th:text="${res.marks}">90</td>
+                <td th:text="${res.grade}">A</td>
+            </tr>
+        </table>
+    </div>
+	
+
+    <!-- Remarks & Suggestions -->
+    <div class="section" th:if="${student != null}">
+        <h2>Remarks & Suggestions</h2>
+        <p><strong>Remark:</strong> <span th:text="${student.remark}">Good</span></p>
+        <p><strong>Suggestion:</strong> <span th:text="${student.suggestion}">Improve handwriting</span></p>
+    </div>
+</main>
+</body>
+</html>
