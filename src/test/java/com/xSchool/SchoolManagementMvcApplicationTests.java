@@ -9,5 +9,6 @@ class SchoolManagementMvcApplicationTests {
 	@Test
 	void contextLoads() {
 	}
+	
 
 }
